@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: |
+          for f in build.sh module/*.sh module/META-INF/com/google/android/update-binary; do
+            sh -n "$f"
+          done
+
+      - name: Build module zip
+        run: |
+          ./build.sh
+          unzip -l tether-tun-magisk.zip

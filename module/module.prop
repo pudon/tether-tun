@@ -1,0 +1,6 @@
+id=tether_tun
+name=TetherTun
+version=0.0.1
+versionCode=1
+author=pudon
+description=事件驱动共享网络走 tun 虚拟网卡（Wi-Fi热点/USB/以太网），兼容 Magisk/KernelSU/APatch，自动探测隧道与 DNS，0% 空闲 CPU。
